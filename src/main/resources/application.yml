@@ -5,6 +5,11 @@ spring:
   application:
     name: cet-vocab-backend
 
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/expedition-schema.sql
+
   datasource:
     url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:cet_vocab}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
     username: ${DB_USER:root}

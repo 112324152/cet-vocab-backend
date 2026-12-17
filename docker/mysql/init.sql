@@ -96,3 +96,19 @@ CREATE TABLE IF NOT EXISTS chat_message (
     INDEX idx_user_word_id (user_id, word_id, id),
     CONSTRAINT fk_chat_word FOREIGN KEY (word_id) REFERENCES word(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS expedition_run (
+    id                BIGINT PRIMARY KEY AUTO_INCREMENT,
+    user_id           BIGINT NOT NULL,
+    client_run_id     VARCHAR(64) NOT NULL,
+    cleared           INT NOT NULL,
+    victory           TINYINT(1) NOT NULL,
+    hp_remaining      INT NOT NULL,
+    questions         INT NOT NULL,
+    first_try_correct INT NOT NULL,
+    words_reviewed    INT NOT NULL,
+    max_combo         INT NOT NULL,
+    completed_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_expedition_user_client (user_id, client_run_id),
+    INDEX idx_expedition_user_completed (user_id, completed_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
