@@ -257,7 +257,7 @@ public class WordService {
         return result;
     }
 
-    private Word toWord(WordRow row) {
+    public Word toWord(WordRow row) {
         try {
             List<String> meanings = objectMapper.readValue(
                     row.getMeanings(),
